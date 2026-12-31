@@ -1064,6 +1064,106 @@
             }
         }
 
+
+        /* =========================================================
+           SECCIÓN 4: VIDEO GENERATIVO (CORAZÓN I WANNA BE YOURS)
+           ========================================================= */
+        .video-wrapper {
+            width: 100%;
+            max-width: 440px;
+            margin: auto 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            pointer-events: none;
+        }
+        .view-section.active .video-wrapper > * {
+            pointer-events: auto;
+        }
+
+        .video-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            background: rgba(135, 14, 34, 0.28);
+            border: 1px solid rgba(255, 155, 181, 0.32);
+        }
+
+        .video-frame {
+            position: relative;
+            height: min(67dvh, 650px);
+            max-width: 90vw;
+            aspect-ratio: 9 / 16;
+            border-radius: 24px;
+            overflow: hidden;
+            background: #070408;
+            border: 1px solid rgba(255, 155, 181, 0.26);
+            box-shadow:
+                0 22px 54px rgba(0, 0, 0, 0.72),
+                0 0 36px rgba(225, 29, 100, 0.20);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #chorus-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background: #070408;
+            cursor: pointer;
+        }
+
+        .video-fallback {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 24px 20px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 40%, rgba(135, 14, 34, 0.24), rgba(7, 4, 8, 0.96) 70%);
+        }
+        .video-fallback.visible {
+            display: flex;
+        }
+        .video-fallback h3 {
+            font-size: 24px;
+            color: var(--gold-bright);
+            line-height: 1.15;
+        }
+        .video-fallback p {
+            font-size: 12px;
+            line-height: 1.6;
+            color: var(--text-soft);
+            max-width: 260px;
+        }
+        .video-fallback code {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-size: 11px;
+        }
+
+        .video-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
         /* =========================================================
            MODALES: DESEO DE UVA, BRINDIS FINAL Y LIGHTBOX DE FOTO
            ========================================================= */
@@ -1256,11 +1356,14 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        @media (max-width: 440px) {
+        @media (max-width: 480px) {
             .brand-pill { display: none; }
             .top-actions { width: 100%; justify-content: space-between; }
-            .mode-btn { padding: 6px 9px; font-size: 11px; }
+            .mode-btn { padding: 6px 7px; font-size: 10.5px; gap: 3px; }
             .grape-row { gap: 6px; }
+        }
+        @media (max-width: 365px) {
+            .mode-btn { padding: 5px 5.5px; font-size: 10px; }
         }
     </style>
 </head>
@@ -1286,6 +1389,7 @@
                 <button id="tab-wrapped" class="mode-btn active" role="tab" aria-selected="true">✨ Wrapped</button>
                 <button id="tab-uvas" class="mode-btn" role="tab" aria-selected="false">🍇 12 Uvas</button>
                 <button id="tab-carta" class="mode-btn" role="tab" aria-selected="false">💌 Carta</button>
+                <button id="tab-video" class="mode-btn" role="tab" aria-selected="false">❤️ Video</button>
             </div>
             <button id="btn-music" class="icon-btn glass" aria-label="Activar o silenciar música" title="Música de fondo">🔇</button>
         </div>
@@ -1443,9 +1547,38 @@
                 <div class="letter-actions">
                     <button id="btn-letter-close" class="nav-pill-btn" type="button">✉️ Guardar en el sobre</button>
                     <button id="btn-letter-uvas" class="nav-pill-btn primary" type="button">🍇 Ir a las 12 uvas</button>
+                    <button id="btn-letter-video" class="nav-pill-btn" type="button">❤️ Video</button>
                     <button id="btn-letter-fireworks" class="nav-pill-btn" type="button">🎆 Luces</button>
                 </div>
             </article>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 4: VIDEO GENERATIVO (I WANNA BE YOURS — CORAZÓN)
+         Coloca tu video exportado como chorus.mp4 junto a index.html
+         (o en la carpeta video/chorus.mp4).
+         ===================================================================== -->
+    <section id="view-video" class="view-section" aria-label="Video especial de corazón para Lili">
+        <div class="video-wrapper">
+            <span class="video-badge font-mono">❤️ I Wanna Be Yours · Para Lili</span>
+
+            <div class="video-frame">
+                <video id="chorus-video" loop playsinline preload="auto"></video>
+                <div class="video-fallback" id="video-fallback">
+                    <span style="font-size:28px;">🎬</span>
+                    <h3 class="font-serif italic">Aún falta el video</h3>
+                    <p>
+                        Guarda tu video exportado como <code class="font-mono">chorus.mp4</code> en la misma carpeta que <code class="font-mono">index.html</code> (o dentro de <code class="font-mono">video/chorus.mp4</code>).
+                    </p>
+                </div>
+            </div>
+
+            <div class="video-actions">
+                <button id="btn-video-replay" class="mini-btn glass" type="button">↺ Reiniciar</button>
+                <button id="btn-video-mute" class="mini-btn glass" type="button">🔊 Con sonido</button>
+                <button id="btn-video-carta" class="mini-btn glass" type="button">💌 Ir a la carta</button>
+            </div>
         </div>
     </section>
 
@@ -1510,6 +1643,9 @@
             caption: "Nuestro cierre de 2026 ❤️",
             placeholderLabel: "Tu foto o GIF final"
         };
+
+        // Video de la 4ta sección (busca automáticamente en la raíz o en video/)
+        const VIDEO_CANDIDATES = ["chorus.mp4", "video/chorus.mp4"];
 
         // Las 6 tarjetas de "Nuestro 2026" estilo Spotify Wrapped
         const WRAPPED_SLIDES = [
@@ -1816,7 +1952,8 @@
         }
 
         function tryStartMusicOnFirstTap(e) {
-            if (e.target && e.target.closest && e.target.closest('#btn-music')) return;
+            if (currentMode === 'video') return;
+            if (e.target && e.target.closest && (e.target.closest('#btn-music') || e.target.closest('#tab-video'))) return;
             bgMusic.play().then(() => {
                 setMusicIcon(true);
                 window.removeEventListener('pointerdown', tryStartMusicOnFirstTap);
@@ -1824,15 +1961,21 @@
         }
         window.addEventListener('pointerdown', tryStartMusicOnFirstTap);
 
+        let resumeBgMusicAfterVideo = false;
+        const chorusVideo = document.getElementById('chorus-video');
+
         btnMusic.addEventListener('click', (e) => {
             e.stopPropagation();
             window.removeEventListener('pointerdown', tryStartMusicOnFirstTap);
             if (bgMusic.paused) {
+                if (chorusVideo && !chorusVideo.paused) chorusVideo.pause();
+                resumeBgMusicAfterVideo = false;
                 bgMusic.play().then(() => setMusicIcon(true)).catch(() => {
                     showHint('Coloca musica.mp3 junto a este archivo para oír la canción');
                 });
             } else {
                 bgMusic.pause();
+                resumeBgMusicAfterVideo = false;
                 setMusicIcon(false);
             }
         });
@@ -1841,7 +1984,8 @@
             if (document.hidden) {
                 resumeMusicOnShow = !bgMusic.paused;
                 if (resumeMusicOnShow) bgMusic.pause();
-            } else if (resumeMusicOnShow) {
+                if (chorusVideo && !chorusVideo.paused) chorusVideo.pause();
+            } else if (resumeMusicOnShow && currentMode !== 'video') {
                 bgMusic.play().then(() => setMusicIcon(true)).catch(() => {});
             }
         });
@@ -1983,20 +2127,23 @@
         }
 
         /* =====================================================================
-           4. CAMBIO DE SECCIÓN: WRAPPED <-> 12 UVAS <-> CARTA
+           4. CAMBIO DE SECCIÓN: WRAPPED <-> 12 UVAS <-> CARTA <-> VIDEO
            ===================================================================== */
         const tabWrapped = document.getElementById('tab-wrapped');
         const tabUvas = document.getElementById('tab-uvas');
         const tabCarta = document.getElementById('tab-carta');
+        const tabVideo = document.getElementById('tab-video');
         const viewWrapped = document.getElementById('view-wrapped');
         const viewUvas = document.getElementById('view-uvas');
         const viewCarta = document.getElementById('view-carta');
+        const viewVideo = document.getElementById('view-video');
         const wishOverlay = document.getElementById('wish-overlay');
         const toastOverlay = document.getElementById('toast-overlay');
 
         let currentMode = 'wrapped';
 
         function switchMode(mode) {
+            const prevMode = currentMode;
             currentMode = mode;
 
             // Cierra cualquier modal abierto al cambiar de pestaña
@@ -2007,6 +2154,7 @@
             const isWrapped = mode === 'wrapped';
             const isUvas = mode === 'uvas';
             const isCarta = mode === 'carta';
+            const isVideo = mode === 'video';
 
             tabWrapped.classList.toggle('active', isWrapped);
             tabWrapped.setAttribute('aria-selected', String(isWrapped));
@@ -2014,23 +2162,52 @@
             tabUvas.setAttribute('aria-selected', String(isUvas));
             tabCarta.classList.toggle('active', isCarta);
             tabCarta.setAttribute('aria-selected', String(isCarta));
+            if (tabVideo) {
+                tabVideo.classList.toggle('active', isVideo);
+                tabVideo.setAttribute('aria-selected', String(isVideo));
+            }
 
             viewWrapped.classList.toggle('active', isWrapped);
             viewUvas.classList.toggle('active', isUvas);
             viewCarta.classList.toggle('active', isCarta);
+            if (viewVideo) viewVideo.classList.toggle('active', isVideo);
 
-            if (isUvas) {
-                viewUvas.scrollTop = 0;
-                launchVolley(3);
-            } else if (isCarta) {
-                viewCarta.scrollTop = 0;
-                launchVolley(1);
+            // Manejo inteligente del audio para que musica.mp3 y chorus.mp4 no suenen juntos
+            if (isVideo) {
+                viewVideo.scrollTop = 0;
+                if (!bgMusic.paused) {
+                    resumeBgMusicAfterVideo = true;
+                    bgMusic.pause();
+                    setMusicIcon(false);
+                }
+                if (chorusVideo && videoReady) {
+                    chorusVideo.currentTime = 0;
+                    chorusVideo.play().catch(() => {
+                        showHint('Toca el video para reproducirlo con sonido 🎶');
+                    });
+                }
+            } else {
+                if (prevMode === 'video' && chorusVideo) {
+                    chorusVideo.pause();
+                    if (resumeBgMusicAfterVideo) {
+                        resumeBgMusicAfterVideo = false;
+                        bgMusic.play().then(() => setMusicIcon(true)).catch(() => {});
+                    }
+                }
+                if (isUvas) {
+                    viewUvas.scrollTop = 0;
+                    launchVolley(3);
+                } else if (isCarta) {
+                    viewCarta.scrollTop = 0;
+                    launchVolley(1);
+                }
             }
         }
 
         tabWrapped.addEventListener('click', () => switchMode('wrapped'));
         tabUvas.addEventListener('click', () => switchMode('uvas'));
         tabCarta.addEventListener('click', () => switchMode('carta'));
+        if (tabVideo) tabVideo.addEventListener('click', () => switchMode('video'));
 
         /* =====================================================================
            5. CONSTRUCCIÓN Y NAVEGACIÓN DEL WRAPPED 2026
@@ -2455,7 +2632,87 @@
         document.getElementById('btn-open-letter').addEventListener('click', openLetter);
         document.getElementById('btn-letter-close').addEventListener('click', closeLetter);
         document.getElementById('btn-letter-uvas').addEventListener('click', () => switchMode('uvas'));
+        document.getElementById('btn-letter-video').addEventListener('click', () => switchMode('video'));
         document.getElementById('btn-letter-fireworks').addEventListener('click', () => launchVolley(6));
+
+        /* =====================================================================
+           8B. VIDEO GENERATIVO (CORAZÓN I WANNA BE YOURS)
+           ===================================================================== */
+        const videoFallback = document.getElementById('video-fallback');
+        const btnVideoReplay = document.getElementById('btn-video-replay');
+        const btnVideoMute = document.getElementById('btn-video-mute');
+        const btnVideoCarta = document.getElementById('btn-video-carta');
+        let videoCandIdx = 0;
+        let videoReady = false;
+
+        function updateVideoMuteBtn() {
+            if (!btnVideoMute || !chorusVideo) return;
+            btnVideoMute.textContent = chorusVideo.muted ? '🔇 Silenciado' : '🔊 Con sonido';
+        }
+
+        function loadNextVideoCandidate() {
+            if (!chorusVideo) return;
+            if (videoCandIdx >= VIDEO_CANDIDATES.length) {
+                videoReady = false;
+                if (videoFallback) videoFallback.classList.add('visible');
+                return;
+            }
+            chorusVideo.src = VIDEO_CANDIDATES[videoCandIdx++];
+            chorusVideo.load();
+        }
+
+        if (chorusVideo) {
+            chorusVideo.addEventListener('loadeddata', () => {
+                videoReady = true;
+                if (videoFallback) videoFallback.classList.remove('visible');
+                if (currentMode === 'video' && chorusVideo.paused) {
+                    chorusVideo.play().catch(() => {});
+                }
+            });
+            chorusVideo.addEventListener('error', () => {
+                loadNextVideoCandidate();
+            });
+            chorusVideo.addEventListener('play', () => {
+                if (!bgMusic.paused) {
+                    resumeBgMusicAfterVideo = true;
+                    bgMusic.pause();
+                    setMusicIcon(false);
+                }
+            });
+            chorusVideo.addEventListener('volumechange', updateVideoMuteBtn);
+            chorusVideo.addEventListener('click', () => {
+                if (!videoReady) return;
+                if (chorusVideo.paused) {
+                    chorusVideo.play().catch(() => {});
+                } else {
+                    chorusVideo.pause();
+                }
+            });
+            loadNextVideoCandidate();
+            updateVideoMuteBtn();
+        }
+
+        if (btnVideoReplay && chorusVideo) {
+            btnVideoReplay.addEventListener('click', () => {
+                if (!videoReady) {
+                    showHint('Primero agrega chorus.mp4 junto a index.html 🎬');
+                    return;
+                }
+                chorusVideo.currentTime = 0;
+                chorusVideo.play().catch(() => {});
+            });
+        }
+
+        if (btnVideoMute && chorusVideo) {
+            btnVideoMute.addEventListener('click', () => {
+                chorusVideo.muted = !chorusVideo.muted;
+                updateVideoMuteBtn();
+            });
+        }
+
+        if (btnVideoCarta) {
+            btnVideoCarta.addEventListener('click', () => switchMode('carta'));
+        }
 
         /* =====================================================================
            9. ATAJOS DE TECLADO EN PC
